@@ -95,7 +95,7 @@ Only those three chunks are stuffed into the prompt. That is the precision step:
 
 ### 4. Grounded generation and source attribution
 
-`ChatGoogleGenerativeAI` (`gemini-2.5-flash`) runs inside LangChain's retrieval chain (`create_retrieval_chain` + `create_stuff_documents_chain`). The call is a single completion, returned as JSON from `GET /query`. The system prompt is:
+`ChatGoogleGenerativeAI` (`gemini-3.5-flash`) runs inside LangChain's retrieval chain (`create_retrieval_chain` + `create_stuff_documents_chain`). The call is a single completion, returned as JSON from `GET /query`. The system prompt is:
 
 > Use the provided context to answer the question. If the answer is not present in the context, say you don't know. Keep the answer concise.
 
@@ -119,7 +119,7 @@ The React client renders that list behind a citation toggle. A missing index ret
 | BM25 `k` | 10 | `backend/rag_chain.py` |
 | Fusion weights | BM25 0.30, dense 0.70 | `backend/rag_chain.py` |
 | Reranker | `rerank-english-v3.0`, `top_n = 3` | `backend/rag_chain.py` |
-| Generator | `gemini-2.5-flash` | `backend/rag_chain.py` |
+| Generator | `gemini-3.5-flash` | `backend/rag_chain.py` |
 
 ## Evaluation and results
 
@@ -149,12 +149,12 @@ The screenshot and GIF run one question against `Enterprise_RAG_Architecture_Spe
 | Cohere rerank | Top 3 kept, 3 filtered |
 | 1 | `Enterprise_RAG_Architecture_Spec_v3.pdf`, p. 4 ¶2, score 0.962. Stage 1 ensemble: BM25 weight 0.30 + ChromaDB dense weight 0.70, `k = 10` each |
 | 2 | p. 7 ¶1, score 0.918. Stage 2 cross-encoder: Cohere `rerank-english-v3.0`, `top_n = 3` |
-| 3 | p. 11 ¶3, score 0.874. Grounded generation: Gemini `gemini-2.5-flash` with chunk-level citations |
+| 3 | p. 11 ¶3, score 0.874. Grounded generation: Gemini `gemini-3.5-flash` with chunk-level citations |
 | Latency | Retrieval 312 ms · Rerank 118 ms · Generation 1.4 s |
 
 The answer returned with those citations:
 
-> The specification defines four stages. (1) Ingestion parses the PDF and writes variable-size chunks, then builds a ChromaDB dense index with `gemini-embedding-001` and a BM25 lexical index. (2) Stage-1 ensemble retrieval mixes BM25 (weight 0.30) with ChromaDB similarity search (weight 0.70), taking `k = 10` from each. (3) Stage-2 reranking rescores those candidates with Cohere `rerank-english-v3.0` and keeps `top_n = 3`. (4) Grounded generation calls Gemini `gemini-2.5-flash` on the reranked chunks and returns the answer with pdf, page, and paragraph citations.
+> The specification defines four stages. (1) Ingestion parses the PDF and writes variable-size chunks, then builds a ChromaDB dense index with `gemini-embedding-001` and a BM25 lexical index. (2) Stage-1 ensemble retrieval mixes BM25 (weight 0.30) with ChromaDB similarity search (weight 0.70), taking `k = 10` from each. (3) Stage-2 reranking rescores those candidates with Cohere `rerank-english-v3.0` and keeps `top_n = 3`. (4) Grounded generation calls Gemini `gemini-3.5-flash` on the reranked chunks and returns the answer with pdf, page, and paragraph citations.
 
 Those weights, `k` values, and model ids are the constants in the table above, not values invented at generation time.
 
@@ -165,7 +165,7 @@ cd backend
 python eval.py
 ```
 
-`backend/eval.py` is a RAGAS harness. It wraps Gemini `gemini-2.5-flash` as the generator LLM, uses `vectorstore_handler.embedding_model` (`gemini-embedding-001`), synthesizes a 20-question test set from `vectorstore_handler.documents`, and scores **faithfulness** and **answer correctness**. The dataframe is written to `Evaluation_results/evaluation_results.csv` relative to the working directory.
+`backend/eval.py` is a RAGAS harness. It wraps Gemini `gemini-3.5-flash` as the generator LLM, uses `vectorstore_handler.embedding_model` (`gemini-embedding-001`), synthesizes a 20-question test set from `vectorstore_handler.documents`, and scores **faithfulness** and **answer correctness**. The dataframe is written to `Evaluation_results/evaluation_results.csv` relative to the working directory.
 
 The script reads that in-memory corpus directly. Uploads land on `user_sessions` inside the API process, so `eval.py` does not see documents you uploaded through `/upload_pdf` unless that corpus is populated in the process that runs the script. Answer relevancy, context precision, the dense-only delta, and latency in the table above are the reported benchmark snapshot; they are not columns this script writes today.
 

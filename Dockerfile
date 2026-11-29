@@ -31,13 +31,15 @@ COPY --from=builder /root/.local /home/appuser/.local
 # Copy application code
 COPY --chown=appuser:appuser . .
 
-# Create directory for uploaded PDFs
-RUN mkdir -p /app/Uploaded_pdfs && chown appuser:appuser /app/Uploaded_pdfs
+# Persistent uploads and Chroma live on this volume.
+RUN mkdir -p /app/data && chown appuser:appuser /app/data
+VOLUME ["/app/data"]
 
 # Set environment variables
 ENV PATH=/home/appuser/.local/bin:$PATH \
     PYTHONUNBUFFERED=1 \
-    PYTHONDONTWRITEBYTECODE=1
+    PYTHONDONTWRITEBYTECODE=1 \
+    DATA_DIR=/app/data
 
 # Switch to non-root user
 USER appuser

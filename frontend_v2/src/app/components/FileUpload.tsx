@@ -1,23 +1,85 @@
 import { Upload, File, X, Loader2, CheckCircle, AlertCircle } from 'lucide-react';
-import { useState } from 'react';
-
-const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || 'http://localhost:8000').replace(/\/$/, '');
+import { useEffect, useState } from 'react';
+import { ApiError, DocStatus, deleteDocument, getStatus, uploadPdfs } from '../lib/api';
 
 interface UploadedFile {
   id: string;
   name: string;
   size: number;
-  status?: 'uploading' | 'success' | 'error';
+  docId?: string;
+  status?: 'uploading' | 'extracting' | 'processing' | 'success' | 'duplicate' | 'error';
+  progress?: number;
+  batches?: { done: number; total: number };
+  message?: string;
+}
+
+const POLL_MS = 1500;
+
+function fromStatus(file: UploadedFile, doc: DocStatus): UploadedFile {
+  if (doc.status === 'ready') return { ...file, status: 'success', batches: undefined };
+  if (doc.status === 'failed') return { ...file, status: 'error', message: doc.error || 'Failed', batches: undefined };
+  if (doc.status === 'extracting') return { ...file, status: 'extracting', batches: undefined };
+  return { ...file, status: 'processing', batches: doc.progress };
 }
 
 interface FileUploadProps {
   sessionId: string;
+  onReadyChange?: (ready: boolean) => void;
   onFilesChange?: (files: UploadedFile[]) => void;
 }
 
-export function FileUpload({ sessionId, onFilesChange }: FileUploadProps) {
+export function FileUpload({ sessionId, onReadyChange, onFilesChange }: FileUploadProps) {
   const [uploadedFiles, setUploadedFiles] = useState<UploadedFile[]>([]);
   const [isDragging, setIsDragging] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    getStatus(sessionId)
+      .then((status) => {
+        if (cancelled) return;
+        setUploadedFiles(status.docs.filter((doc) => doc.status !== 'ignored').map((doc) => fromStatus({
+          id: doc.doc_id,
+          docId: doc.doc_id,
+          name: doc.filename,
+          size: 0,
+        }, doc)));
+        onReadyChange?.(status.ready);
+      })
+      .catch(() => onReadyChange?.(false));
+    return () => {
+      cancelled = true;
+    };
+  }, [sessionId]);
+
+  const indexing = uploadedFiles.some(
+    file => (file.status === 'extracting' || file.status === 'processing') && file.docId
+  );
+
+  // Polls only while this session is mounted; New chat remounts with a new key and stops it.
+  useEffect(() => {
+    if (!indexing) return;
+    let stopped = false;
+    const timer = setInterval(async () => {
+      try {
+        const status = await getStatus(sessionId);
+        if (stopped) return;
+        onReadyChange?.(status.ready);
+        setUploadedFiles(prev => prev.map(file => {
+          const doc = status.docs.find(item => item.doc_id === file.docId);
+          return doc ? fromStatus(file, doc) : file;
+        }));
+      } catch (error) {
+        if (!stopped && error instanceof ApiError && error.status === 404) {
+          stopped = true;
+          clearInterval(timer);
+        }
+      }
+    }, POLL_MS);
+    return () => {
+      stopped = true;
+      clearInterval(timer);
+    };
+  }, [sessionId, indexing]);
 
   const handleDragOver = (e: React.DragEvent) => {
     e.preventDefault();
@@ -52,44 +114,50 @@ export function FileUpload({ sessionId, onFilesChange }: FileUploadProps) {
     
     setUploadedFiles(prev => [...prev, ...uploadingFiles]);
 
-    const formData = new FormData();
-    files.forEach(file => {
-      formData.append('files', file);
-    });
-    formData.append('session_id', sessionId);
-
     try {
-      const response = await fetch(`${API_BASE_URL}/upload_pdf`, {
-        method: 'POST',
-        body: formData,
+      const body = await uploadPdfs(sessionId, files, (ratio) => {
+        setUploadedFiles(prev => prev.map(file => (
+          uploadingFiles.some(item => item.id === file.id)
+            ? { ...file, progress: ratio }
+            : file
+        )));
       });
-
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
-      }
-      
-      setUploadedFiles(prev => prev.map(f => 
-        uploadingFiles.find(uf => uf.id === f.id) 
-          ? { ...f, status: 'success' } 
-          : f
-      ));
-      
-      // Let parent know about the latest successfully uploaded state if needed
-      onFilesChange?.(uploadedFiles.concat(uploadingFiles.map(f => ({...f, status: 'success'}))));
+      const docs = body.docs || [];
+      setUploadedFiles(prev => prev.map(file => {
+        const match = docs.find(doc => doc.filename === file.name && uploadingFiles.some(item => item.id === file.id));
+        if (!match) return file;
+        return {
+          ...file,
+          docId: match.doc_id,
+          status: match.duplicate ? 'duplicate' : match.status === 'extracting' ? 'extracting' : 'processing',
+          message: match.duplicate ? 'Already uploaded' : undefined,
+        };
+      }));
+      if (docs.every(doc => doc.duplicate)) onReadyChange?.(true);
     } catch (error) {
       console.error('Error uploading files:', error);
-      setUploadedFiles(prev => prev.map(f => 
-        uploadingFiles.find(uf => uf.id === f.id) 
-          ? { ...f, status: 'error' } 
-          : f
-      ));
+      const message = error instanceof ApiError ? error.message : 'Failed';
+      setUploadedFiles(prev => prev.map(file => (
+        uploadingFiles.some(item => item.id === file.id)
+          ? { ...file, status: 'error', message }
+          : file
+      )));
     }
   };
 
-  const removeFile = (id: string) => {
+  const removeFile = async (id: string) => {
+    const target = uploadedFiles.find(file => file.id === id);
+    if (target?.docId) {
+      try {
+        await deleteDocument(sessionId, target.docId);
+      } catch (error) {
+        console.error('Error removing file:', error);
+      }
+    }
     const updatedFiles = uploadedFiles.filter(file => file.id !== id);
     setUploadedFiles(updatedFiles);
     onFilesChange?.(updatedFiles);
+    onReadyChange?.(updatedFiles.some(file => file.status === 'success' || file.status === 'duplicate'));
   };
 
   const formatFileSize = (bytes: number) => {
@@ -128,7 +196,7 @@ export function FileUpload({ sessionId, onFilesChange }: FileUploadProps) {
               multiple
               onChange={handleFileInput}
               className="hidden"
-              accept=".pdf,.txt,.doc,.docx,.csv,.json"
+              accept=".pdf"
             />
           </label>
         </div>
@@ -147,9 +215,17 @@ export function FileUpload({ sessionId, onFilesChange }: FileUploadProps) {
                   <p className="text-gray-900 truncate">{file.name}</p>
                   <p className="text-gray-400 flex items-center gap-1">
                     {formatFileSize(file.size)}
-                    {file.status === 'uploading' && <span className="text-blue-500 text-xs ml-2 flex items-center"><Loader2 size={12} className="animate-spin mr-1"/> Processing...</span>}
-                    {file.status === 'success' && <span className="text-green-500 text-xs ml-2 flex items-center"><CheckCircle size={12} className="mr-1"/> Upload Successful</span>}
-                    {file.status === 'error' && <span className="text-red-500 text-xs ml-2 flex items-center"><AlertCircle size={12} className="mr-1"/> Failed</span>}
+                    {file.status === 'uploading' && <span className="text-blue-500 text-xs ml-2 flex items-center"><Loader2 size={12} className="animate-spin mr-1"/> Uploading {Math.round((file.progress || 0) * 100)}%</span>}
+                    {file.status === 'extracting' && <span className="text-blue-500 text-xs ml-2 flex items-center"><Loader2 size={12} className="animate-spin mr-1"/> Extracting...</span>}
+                    {file.status === 'processing' && (
+                      <span className="text-blue-500 text-xs ml-2 flex items-center">
+                        <Loader2 size={12} className="animate-spin mr-1"/>
+                        {file.batches ? `Indexing batch ${file.batches.done}/${file.batches.total}` : 'Indexing...'}
+                      </span>
+                    )}
+                    {file.status === 'success' && <span className="text-green-500 text-xs ml-2 flex items-center"><CheckCircle size={12} className="mr-1"/> Ready</span>}
+                    {file.status === 'duplicate' && <span className="text-gray-500 text-xs ml-2">Already uploaded</span>}
+                    {file.status === 'error' && <span className="text-red-500 text-xs ml-2 flex items-center"><AlertCircle size={12} className="mr-1"/> {file.message || 'Failed'}</span>}
                   </p>
                 </div>
                 <button

@@ -1,10 +1,13 @@
 import { Bot, User, ChevronDown, ChevronUp, FileText } from 'lucide-react';
 import { useState } from 'react';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
 
 interface Source {
-  pdf: string;
+  n: number;
+  doc_id: string;
+  filename: string;
   page: number;
-  paragraph: number;
 }
 
 interface ChatMessageProps {
@@ -12,9 +15,12 @@ interface ChatMessageProps {
   content: string;
   timestamp?: string;
   sources?: Source[];
+  ungrounded?: boolean;
+  indexing?: string[];
+  unsupportedDocs?: string[];
 }
 
-export function ChatMessage({ role, content, timestamp, sources }: ChatMessageProps) {
+export function ChatMessage({ role, content, timestamp, sources, ungrounded, indexing, unsupportedDocs }: ChatMessageProps) {
   const isUser = role === 'user';
   const [showSources, setShowSources] = useState(false);
 
@@ -36,8 +42,37 @@ export function ChatMessage({ role, content, timestamp, sources }: ChatMessagePr
             ? 'bg-gray-900 text-white' 
             : 'bg-gray-100 text-gray-900'
         }`}>
-          <p className="whitespace-pre-wrap break-words">{content}</p>
+          {isUser ? (
+            <p className="whitespace-pre-wrap break-words">{content}</p>
+          ) : (
+            <div className="prose prose-sm max-w-none break-words">
+              <ReactMarkdown
+                remarkPlugins={[remarkGfm]}
+                components={{
+                  a: ({ href, children }) => (
+                    href?.startsWith('#cite-')
+                      ? <sup className="text-blue-700 font-medium">{children}</sup>
+                      : <a href={href}>{children}</a>
+                  ),
+                }}
+              >
+                {content.replace(/\[(\d+)\]/g, '[$1](#cite-$1)')}
+              </ReactMarkdown>
+            </div>
+          )}
         </div>
+
+        {ungrounded && (
+          <p className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            This answer has no citations and may not be supported by your documents.
+          </p>
+        )}
+        {indexing && indexing.length > 0 && (
+          <p className="text-xs text-gray-500">Still indexing: {indexing.join(', ')} — not included in this answer.</p>
+        )}
+        {unsupportedDocs && unsupportedDocs.length > 0 && (
+          <p className="text-xs text-gray-500">Nothing relevant in: {unsupportedDocs.join(', ')}</p>
+        )}
 
         {sources && sources.length > 0 && (
           <div className="w-full mt-1">
@@ -55,10 +90,7 @@ export function ChatMessage({ role, content, timestamp, sources }: ChatMessagePr
                 {sources.map((source, idx) => (
                   <div key={idx} className="bg-white border border-gray-200 rounded-lg p-3 text-sm">
                     <p className="font-medium text-gray-900 text-xs mb-1">
-                      {source.pdf} (Page {source.page})
-                    </p>
-                    <p className="text-gray-600 text-xs">
-                      Paragraph {source.paragraph}
+                      [{source.n}] {source.filename} (Page {source.page})
                     </p>
                   </div>
                 ))}

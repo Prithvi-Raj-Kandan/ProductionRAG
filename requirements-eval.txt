@@ -1,0 +1,3 @@
+ragas
+pandas
+-r requirements-dev.txt

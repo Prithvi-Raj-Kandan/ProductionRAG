@@ -1,0 +1,13 @@
+{
+  "document": "DPDP_Act_2023.pdf",
+  "questions": [
+    {"label": "answerable", "question": "What is a Data Fiduciary under the DPDP Act?", "expected_page": 3},
+    {"label": "answerable", "question": "What does the Act require for consent?", "expected_page": 6},
+    {"label": "answerable", "question": "What rights does a Data Principal have?", "expected_page": 8},
+    {"label": "answerable", "question": "What extra obligations apply to processing children's data?", "expected_page": 9},
+    {"label": "answerable", "question": "What are the functions of the Data Protection Board?", "expected_page": 14},
+    {"label": "answerable", "question": "What penalty can the Board impose for a breach of duties under section 15?", "expected_page": 21},
+    {"label": "trap", "question": "Who is the Chairperson of the Data Protection Board?"},
+    {"label": "trap", "question": "What is the GDPR fine for a data breach?"}
+  ]
+}

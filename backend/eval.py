@@ -17,7 +17,7 @@ os.makedirs(EVAL_DIR, exist_ok=True)
 GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY")
 
 def evaluate_pipeline():
-    generator_llm = LangchainLLMWrapper(ChatGoogleGenerativeAI(google_api_key=GOOGLE_API_KEY, model="gemini-2.5-flash"))
+    generator_llm = LangchainLLMWrapper(ChatGoogleGenerativeAI(google_api_key=GOOGLE_API_KEY, model="gemini-3.5-flash"))
     generator = TestsetGenerator(llm=generator_llm, embedding_model=vectorstore_handler.embedding_model)
     dataset = generator.generate_with_langchain_docs(vectorstore_handler.documents, testset_size=20)
     score = evaluate(dataset, metrics=[faithfulness, answer_correctness])
