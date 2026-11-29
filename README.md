@@ -160,14 +160,11 @@ Those weights, `k` values, and model ids are the constants in the table above, n
 
 ### Running the evaluator
 
-```bash
-cd backend
-python eval.py
-```
+Measured results for the 35-question golden set: [`backend/evaluation_results/evals_summary.md`](backend/evaluation_results/evals_summary.md).
 
-`backend/eval.py` is a RAGAS harness. It wraps Gemini `gemini-3.5-flash` as the generator LLM, uses `vectorstore_handler.embedding_model` (`gemini-embedding-001`), synthesizes a 20-question test set from `vectorstore_handler.documents`, and scores **faithfulness** and **answer correctness**. The dataframe is written to `Evaluation_results/evaluation_results.csv` relative to the working directory.
+How to run phase 1, phase 2, and the report is in [`backend/eval/README.md`](backend/eval/README.md). The scored run used Cohere `embed-english-v3.0` for dense retrieval because the Gemini free-tier embed quota was exhausted. A later `gemini-embedding-001` pass confirmed retrieval (hit@3 87.1% vs 83.9%). Judges were `gemini-3.1-flash-lite`, then `gemini-3.5-flash-lite`, then Groq `gpt-oss-120b`.
 
-The script reads that in-memory corpus directly. Uploads land on `user_sessions` inside the API process, so `eval.py` does not see documents you uploaded through `/upload_pdf` unless that corpus is populated in the process that runs the script. Answer relevancy, context precision, the dense-only delta, and latency in the table above are the reported benchmark snapshot; they are not columns this script writes today.
+The table above is the earlier reported profile. It is a separate snapshot from that golden-set run.
 
 ## Tech stack
 
@@ -180,7 +177,7 @@ The script reads that in-memory corpus directly. Uploads land on `user_sessions`
 | Vector store | ChromaDB via `langchain-chroma` (in-memory, per session) |
 | Reranking | Cohere `rerank-english-v3.0` via `langchain-cohere` |
 | PDF parsing | `pypdf` |
-| Evaluation | RAGAS, pandas |
+| Evaluation | RAGAS 0.4.4 (`requirements-eval.txt`) |
 | Web client | React 18, TypeScript, Vite 6, Tailwind CSS 4, Radix UI |
 | Packaging | Dockerfile (Python 3.10, non-root), `backend/railway.toml` |
 
@@ -195,7 +192,8 @@ ProductionRAG/
 │   ├── pdf_handler.py          # pypdf extraction and recursive chunking
 │   ├── vectorstore_handler.py  # Gemini embeddings, Chroma, session state
 │   ├── rag_chain.py            # BM25 + dense fusion, Cohere rerank, Gemini answer
-│   ├── eval.py                 # RAGAS faithfulness and answer correctness
+│   ├── eval/                   # RAGAS golden-set harness
+│   ├── evaluation_results/     # Scored run and evals_summary.md
 │   ├── requirements.txt
 │   └── railway.toml            # uvicorn backend.main:app, healthcheck /health
 ├── frontend_v2/

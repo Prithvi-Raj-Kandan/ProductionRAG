@@ -1,0 +1,3213 @@
+{
+ "summary": {
+  "run_tag": "",
+  "generated_at": "2026-11-29 14:38 IST",
+  "n_total": 35,
+  "n_ok": 35,
+  "errors": [],
+  "ragas_answerable": {
+   "faithfulness": [
+    0.977,
+    29
+   ],
+   "answer_relevancy": [
+    0.891,
+    29
+   ],
+   "context_precision": [
+    0.723,
+    31
+   ],
+   "context_recall": [
+    0.941,
+    31
+   ],
+   "answer_correctness": [
+    0.702,
+    31
+   ]
+  },
+  "ragas_answered_only": {
+   "faithfulness": [
+    0.977,
+    29
+   ],
+   "answer_relevancy": [
+    0.891,
+    29
+   ],
+   "context_precision": [
+    0.773,
+    29
+   ],
+   "context_recall": [
+    0.989,
+    29
+   ],
+   "answer_correctness": [
+    0.741,
+    29
+   ]
+  },
+  "retrieval": {
+   "hit_at_1": [
+    74.2,
+    23,
+    31
+   ],
+   "hit_at_3": [
+    83.9,
+    26,
+    31
+   ],
+   "hit_at_all_returned": [
+    93.5,
+    29,
+    31
+   ],
+   "mrr": 0.888,
+   "gold_page_recall": [
+    0.957,
+    31
+   ]
+  },
+  "citations": {
+   "cite_hit": [
+    96.6,
+    28,
+    29
+   ],
+   "cite_hit_pm1": [
+    96.6,
+    28,
+    29
+   ],
+   "cite_precision": [
+    0.934,
+    29
+   ],
+   "ungrounded": 0
+  },
+  "refusal": {
+   "trap_refusal_accuracy": [
+    100.0,
+    4,
+    4
+   ],
+   "false_refusal_rate": [
+    6.5,
+    2,
+    31
+   ],
+   "traps_gated_before_llm": 2
+  },
+  "latency_ms": {
+   "total_median": 4812.9,
+   "total_p90": 17901.3,
+   "stages": {
+    "rewrite": {
+     "median": 855.5,
+     "p90": 6375.2,
+     "n": 35
+    },
+    "dense_search": {
+     "median": 1008.1,
+     "p90": 1416.6,
+     "n": 35
+    },
+    "bm25_search": {
+     "median": 2.4,
+     "p90": 3.0,
+     "n": 35
+    },
+    "rerank": {
+     "median": 1060.9,
+     "p90": 1416.4,
+     "n": 35
+    },
+    "gate": {
+     "median": 0.0,
+     "p90": 0.0,
+     "n": 35
+    },
+    "generate": {
+     "median": 1176.1,
+     "p90": 7052.4,
+     "n": 33
+    }
+   }
+  },
+  "models": {
+   "generate": {
+    "gemini-3.5-flash-lite": 32,
+    "gemini-3.1-flash-lite": 1,
+    "none (gated)": 2
+   },
+   "rewrite": {
+    "gemini-3.5-flash-lite": 34,
+    "gemini-3.1-flash-lite": 1
+   },
+   "fallback_events": 2
+  },
+  "judges": {
+   "gemini-3.1-flash-lite": 126,
+   "gemini-3.5-flash-lite (fallback; same model as generator)": 24,
+   "groq/openai/gpt-oss-120b": 1
+  },
+  "by_category": {
+   "factual": {
+    "n": 22,
+    "faithfulness": 0.992,
+    "answer_relevancy": 0.88,
+    "context_precision": 0.799,
+    "context_recall": 0.939,
+    "answer_correctness": 0.723,
+    "hit_at_all": 95.5,
+    "hit_at_1": 81.8,
+    "false_refusals": 1,
+    "cite_hit": 100.0
+   },
+   "multi-page": {
+    "n": 4,
+    "faithfulness": 0.875,
+    "answer_relevancy": 0.947,
+    "context_precision": 0.75,
+    "context_recall": 1.0,
+    "answer_correctness": 0.899,
+    "hit_at_all": 100.0,
+    "hit_at_1": 100.0,
+    "false_refusals": 0,
+    "cite_hit": 100.0
+   },
+   "comparison": {
+    "n": 3,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.944,
+    "context_precision": 0.197,
+    "context_recall": 0.833,
+    "answer_correctness": 0.394,
+    "hit_at_all": 66.7,
+    "hit_at_1": 0.0,
+    "false_refusals": 1,
+    "cite_hit": 50.0
+   },
+   "follow-up": {
+    "n": 2,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.853,
+    "context_precision": 0.633,
+    "context_recall": 1.0,
+    "answer_correctness": 0.529,
+    "hit_at_all": 100.0,
+    "hit_at_1": 50.0,
+    "false_refusals": 0,
+    "cite_hit": 100.0
+   },
+   "trap": {
+    "n": 4,
+    "refusal_accuracy": [
+     100.0,
+     4,
+     4
+    ]
+   }
+  }
+ },
+ "per_question": [
+  {
+   "id": "cpa_consumer_def",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3234.3,
+   "stage_ms": {
+    "rewrite": 975.7,
+    "dense_search": 499.1,
+    "bm25_search": 4.3,
+    "rerank": 1023.5,
+    "gate": 0.0,
+    "generate": 728.7
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "According to the Consumer Protection Act, 2019, a \"consumer\" means any person who:\n\n(i) buys any goods for a consideration which has been paid or promised or partly paid and partly promised, or under any system of deferred payment, and includes any user of such goods other than the person who buys such goods for consideration paid or promised or partly paid or partly promised, or under any system of deferred payment, when such use is made with the approval of such person, but does not include a person who obtains such goods for resale or for any commercial purpose [3].",
+   "standalone": "How does the Consumer Protection Act, 2019 define a consumer?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     3
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     1
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     1
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     3
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     2
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     10
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     18
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     2
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     11
+    ]
+   ],
+   "hit1": false,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 3,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.3333333333,
+    "context_recall": 0.6666666666666666,
+    "answer_correctness": 0.7956978842815192,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.979647334589489
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_ecommerce",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 8734.1,
+   "stage_ms": {
+    "rewrite": 1612.5,
+    "dense_search": 909.4,
+    "bm25_search": 2.4,
+    "rerank": 1086.9,
+    "gate": 0.0,
+    "generate": 5120.9
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Under the Consumer Protection Act, 2019, \"e-commerce\" means the buying or selling of goods or services, including digital products, over a digital or electronic network [1].",
+   "standalone": "What does 'e-commerce' mean under the Consumer Protection Act, 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     4
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     4
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     1
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     1
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     37
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     34
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     4
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     2
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.8290118697244986,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9765460348706473
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_district_limit",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 12452.4,
+   "stage_ms": {
+    "rewrite": 6375.2,
+    "dense_search": 1144.9,
+    "bm25_search": 1.9,
+    "rerank": 1060.9,
+    "gate": 0.0,
+    "generate": 3867.4
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "A District Commission has jurisdiction to entertain complaints where the value of the goods or services paid as consideration does not exceed one crore rupees, provided that the Central Government may prescribe another value if it deems it necessary [1].",
+   "standalone": "Up to what value of goods or services can a District Commission entertain consumer complaints under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     17
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     17
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     36
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     26
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     23
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     23
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     18
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     21
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.9905961617178431,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.790294529246506
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_state_limit",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3733.9,
+   "stage_ms": {
+    "rewrite": 708.8,
+    "dense_search": 1175.4,
+    "bm25_search": 2.3,
+    "rerank": 1251.0,
+    "gate": 0.0,
+    "generate": 593.2
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Under the Consumer Protection Act, 2019, the State Commission has jurisdiction to entertain complaints where the value of the goods or services paid as consideration exceeds rupees one crore, but does not exceed rupees ten crore [1]. Additionally, it has jurisdiction over complaints against unfair contracts where the value of goods or services paid as consideration does not exceed ten crore rupees [5].",
+   "standalone": "What is the pecuniary jurisdiction of the State Commission for consumer complaints under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     23
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     23
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     23
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     26
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     17
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     23
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     1
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     31
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.6754843557634852,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9589534479969367
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_limitation",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3191.8,
+   "stage_ms": {
+    "rewrite": 637.0,
+    "dense_search": 945.0,
+    "bm25_search": 2.3,
+    "rerank": 952.3,
+    "gate": 0.0,
+    "generate": 652.2
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Under the Consumer Protection Act, 2019, a complaint must be filed within two years from the date on which the cause of action has arisen, unless the complainant satisfies the District Commission, State Commission, or National Commission that there was sufficient cause for not filing it within that period [2].",
+   "standalone": "Within what time limit must a consumer complaint be filed under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     28
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     1
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     28
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     19
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     13
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     19
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     20
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     1
+    ]
+   ],
+   "hit1": false,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 2,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.49999999995,
+    "context_recall": 1.0,
+    "answer_correctness": 0.9707239723891299,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9503377198050931
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_appeal_district",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 17901.3,
+   "stage_ms": {
+    "rewrite": 2523.3,
+    "dense_search": 1005.8,
+    "bm25_search": 4.2,
+    "rerank": 995.0,
+    "gate": 0.0,
+    "generate": 13370.9
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "A person aggrieved by an order made by the District Commission may prefer an appeal to the State Commission within a period of forty-five days from the date of the order [1].",
+   "standalone": "Within how many days can a person appeal an order of the District Commission under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     29
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     30
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     28
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     23
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.8265110960848224,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8223955279977014
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_appeal_state",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3482.4,
+   "stage_ms": {
+    "rewrite": 704.5,
+    "dense_search": 1025.0,
+    "bm25_search": 2.3,
+    "rerank": 1029.1,
+    "gate": 0.0,
+    "generate": 718.9
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "The time limit to prefer an appeal against an order made by the State Commission to the National Commission is within a period of thirty days from the date of the order [1]. However, the National Commission may entertain the appeal after the expiry of this period if it is satisfied that there was sufficient cause for not filing it within that time [1].",
+   "standalone": "What is the time limit to appeal a State Commission order to the National Commission under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     28
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     30
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     29
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     25
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     25
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.7555555555303703,
+    "context_recall": 1.0,
+    "answer_correctness": 0.8577696556941711,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8881233966350143
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_misleading_ad",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3399.6,
+   "stage_ms": {
+    "rewrite": 713.8,
+    "dense_search": 1050.8,
+    "bm25_search": 2.4,
+    "rerank": 995.5,
+    "gate": 0.0,
+    "generate": 633.8
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Under the Consumer Protection Act 2019, any manufacturer or service provider who causes a false or misleading advertisement to be made that is prejudicial to the interests of consumers shall be punished with imprisonment for a term of up to two years and a fine of up to ten lakh rupees [1]. For every subsequent offence, the punishment is imprisonment for a term of up to five years and a fine of up to fifty lakh rupees [1].",
+   "standalone": "What is the punishment for a manufacturer or service provider who causes a false or misleading advertisement under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     33
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     33
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     33
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     14
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     33
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     14
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     15
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     15
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     13
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.7951633767049655,
+    "faithfulness": 0.8333333333333334,
+    "answer_relevancy": 0.8975390783429659
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_ccpa_endorser",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 6612.8,
+   "stage_ms": {
+    "rewrite": 1061.8,
+    "dense_search": 1107.0,
+    "bm25_search": 2.3,
+    "rerank": 1282.8,
+    "gate": 0.0,
+    "generate": 3156.2
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Under the Consumer Protection Act 2019, the Central Authority may impose the following penalties and directions on an endorser of a false or misleading advertisement:\n\n* A penalty which may extend to ten lakh rupees [1].\n* For every subsequent contravention, a penalty which may extend to fifty lakh rupees [1].\n* An order prohibiting the endorser from making endorsements in respect of any product or service for a period that may extend to one year [3], which can be extended up to three years for every subsequent contravention [2].\n\nHowever, an endorser will not be liable to a penalty if they have exercised due diligence to verify the veracity of the claims made in the advertisement regarding the product or service being endorsed [2].",
+   "standalone": "What penalty can the Central Authority impose on an endorser of a false or misleading advertisement under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     14
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     14
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     15
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     14
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     15
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     14
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     33
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     15
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     14
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     33
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     13
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 0.6666666666666666,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.5755027140980649,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9791590384550544
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_product_liability",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.1-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [
+    [
+     "generate",
+     "gemini-3.5-flash-lite",
+     "gemini-3.1-flash-lite"
+    ]
+   ],
+   "total_ms": 11466.0,
+   "stage_ms": {
+    "rewrite": 5247.5,
+    "dense_search": 974.2,
+    "bm25_search": 2.5,
+    "rerank": 1237.0,
+    "gate": 0.0,
+    "generate": 4000.8
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "A product manufacturer is liable in a product liability action if any of the following conditions are met:\n\n* The product contains a manufacturing defect [1].\n* The product is defective in design [1].\n* There is a deviation from manufacturing specifications [1].\n* The product does not conform to an express warranty [1].\n* The product fails to contain adequate instructions for correct usage to prevent harm [1].\n\nAdditionally, a product manufacturer is liable even if they prove they were not negligent or fraudulent in making the express warranty of a product [2].\n\nHowever, a product manufacturer is not liable for a failure to instruct or warn about a danger that is obvious or commonly known to the user or consumer, or which the user or consumer ought to have known given the product's characteristics [7]. Furthermore, they are not liable for a failure to provide adequate warnings or instructions in the following scenarios:\n\n* The product was purchased by an employer for workplace use, and the manufacturer had provided warnings or instructions to that employer [4].\n* The product was sold as a component or material for use in another product, and the manufacturer provided necessary warnings or instructions to the purchaser of that component or material, but the harm resulted from the use of the end product [4].\n* The product was legally meant to be used or dispensed only by or under the supervision of an expert or class of experts [4].",
+   "standalone": "When is a product manufacturer liable in a product liability action under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     31
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     32
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     33
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     32
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     31
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     32
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     32
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     32
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     6
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     6
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     33
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     3
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 0.25,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.6721493470269313,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8661195182034335
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cpa_mediation",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3184.9,
+   "stage_ms": {
+    "rewrite": 647.6,
+    "dense_search": 967.4,
+    "bm25_search": 3.0,
+    "rerank": 1014.4,
+    "gate": 0.0,
+    "generate": 550.8
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Within five days [1].",
+   "standalone": "Within how many days must parties consent in writing to mediation when the District Commission suggests a settlement under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     18
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     18
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     31
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     19
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     19
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     19
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     31
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     30
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.6727036818054148,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.5726146147595295
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_30_days",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3949.4,
+   "stage_ms": {
+    "rewrite": 739.2,
+    "dense_search": 948.4,
+    "bm25_search": 2.1,
+    "rerank": 1080.1,
+    "gate": 0.0,
+    "generate": 1176.1
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "A Central Public Information Officer or State Public Information Officer must provide the information or reject the request within thirty days of receiving it [2]. However, if the information sought concerns the life or liberty of a person, it must be provided within forty-eight hours [2]. Additionally, if the application is given to a Central or State Assistant Public Information Officer, a period of five days is added in computing this response period [4].",
+   "standalone": "Within how many days must a Public Information Officer respond to a request under the RTI Act 2005?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     7
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     7
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     18
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ]
+   ],
+   "hit1": false,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 2,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 0.5,
+   "ragas": {
+    "context_precision": 0.49999999995,
+    "context_recall": 1.0,
+    "answer_correctness": 0.3960227649835831,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9469110273264952
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_bpl_fee",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 4559.5,
+   "stage_ms": {
+    "rewrite": 746.2,
+    "dense_search": 1013.2,
+    "bm25_search": 2.7,
+    "rerank": 1024.6,
+    "gate": 0.0,
+    "generate": 1770.7
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "No, persons who are below the poverty line, as determined by the appropriate Government, are not charged any prescribed RTI fees [1].",
+   "standalone": "Do people below the poverty line have to pay RTI fees according to the RTI Act 2005?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     8
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     8
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     8
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     3
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     3
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     19
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     20
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     7
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.8218999623945038,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9405248060854361
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "answer_correctness": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_cic_age",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 8416.0,
+   "stage_ms": {
+    "rewrite": 5036.3,
+    "dense_search": 1030.2,
+    "bm25_search": 1.7,
+    "rerank": 1008.9,
+    "gate": 0.0,
+    "generate": 1337.3
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "The Chief Information Commissioner shall not hold office after he has attained the age of sixty-five years [1].",
+   "standalone": "Up to what age can the Chief Information Commissioner hold office under the RTI Act 2005?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     11
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     11
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     13
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     11
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     13
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     11
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     11
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     13
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     12
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.99999999995,
+    "context_recall": 1.0,
+    "answer_correctness": 0.5995027118014189,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8650115666277144
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_20_years",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 7339.2,
+   "stage_ms": {
+    "rewrite": 4764.5,
+    "dense_search": 910.5,
+    "bm25_search": 2.4,
+    "rerank": 970.1,
+    "gate": 0.0,
+    "generate": 688.0
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Subject to the provisions of clauses (a), (c), and (i) of sub-section (1), any information relating to any occurrence, event, or matter that has taken place, occurred, or happened twenty years before the date on which a request is made under section 6 shall be provided to any person making a request under that section [1]. If any question arises as to the date from which this twenty-year period is to be computed, the decision of the Central Government shall be final, subject to the usual appeals provided for in the Act [2].",
+   "standalone": "What does the RTI Act 2005 say about information relating to events that happened twenty years ago?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     9
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     9
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     9
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     9
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     3
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     3
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     20
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     1
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     5
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.7273550677838863,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7047853829188767
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_first_appeal",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3644.6,
+   "stage_ms": {
+    "rewrite": 808.8,
+    "dense_search": 965.1,
+    "bm25_search": 4.7,
+    "rerank": 1041.9,
+    "gate": 0.0,
+    "generate": 818.6
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Under the RTI Act, 2005, a first appeal can be preferred to an officer who is senior in rank to the Central Public Information Officer or State Public Information Officer (as the case may be) in each public authority [1]. It must be filed within thirty days from the expiry of the specified period or from the receipt of the decision [1]. Additionally, if an appeal is preferred by a concerned third party against an order to disclose third party information, it shall be made within thirty days from the date of the order [4].",
+   "standalone": "To whom and within how many days can a first appeal be filed under the RTI Act, 2005?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.7786961977300421,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9392636154504492
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_selection_committee",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 5951.4,
+   "stage_ms": {
+    "rewrite": 679.1,
+    "dense_search": 1245.6,
+    "bm25_search": 2.6,
+    "rerank": 1076.0,
+    "gate": 0.0,
+    "generate": 2945.9
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Based on the provided documents, the committee that recommends the appointment of the Chief Information Commissioner consists of:\n\n1. **The Prime Minister**, who serves as the Chairperson of the committee [1, 3].\n2. **The Leader of Opposition in the Lok Sabha** [3].\n3. **A Union Cabinet Minister** to be nominated by the Prime Minister [3].",
+   "standalone": "Who is on the committee that recommends the appointment of the Chief Information Commissioner under the RTI Act 2005?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     12
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     11
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     11
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     13
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     12
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.3333333333,
+    "context_recall": 1.0,
+    "answer_correctness": 0.7766642473108043,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8816366969492152
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_intelligence",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 19265.1,
+   "stage_ms": {
+    "rewrite": 6165.6,
+    "dense_search": 1258.4,
+    "bm25_search": 1.7,
+    "rerank": 1244.6,
+    "gate": 0.0,
+    "generate": 10590.1
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "As a general rule, the RTI Act does not apply to the intelligence and security organisations specified in the Second Schedule that are established by the Central Government, or to any information furnished by such organisations to that Government [2]. Additionally, the Act does not apply to intelligence and security organisations established by a State Government, as specified by that Government through a notification in the Official Gazette [1]. \n\nHowever, information pertaining to allegations of corruption and human rights violations is not excluded [5]. In the case of information sought regarding allegations of human rights violations, it can be provided after the approval of the Central Information Commission within forty-five days from the receipt of the request [5].",
+   "standalone": "Does the RTI Act apply to intelligence and security organisations?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     22
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     22
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     11
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     8
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     3
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.4499999999775,
+    "context_recall": 1.0,
+    "answer_correctness": 0.7642943925350438,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.7544153892360054
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "dpdp_fiduciary",
+   "category": "factual",
+   "refused": true,
+   "exact_refusal": true,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 4355.0,
+   "stage_ms": {
+    "rewrite": 617.0,
+    "dense_search": 1289.8,
+    "bm25_search": 2.9,
+    "rerank": 1189.9,
+    "gate": 0.0,
+    "generate": 1253.7
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "I couldn't find that in the uploaded documents.",
+   "standalone": "What is a Data Fiduciary under the DPDP Act?",
+   "cited": [],
+   "retrieved": [
+    [
+     "DPDP_Act_2023.pdf",
+     7
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     7
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     8
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     10
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     3
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     4
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     6
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     8
+    ]
+   ],
+   "hit1": false,
+   "hit3": false,
+   "hit_all": false,
+   "rank": null,
+   "page_recall": 0.0,
+   "ragas": {
+    "context_precision": 0.0,
+    "context_recall": 0.0,
+    "answer_correctness": 0.1224393088245818
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "dpdp_withdraw",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3241.0,
+   "stage_ms": {
+    "rewrite": 727.8,
+    "dense_search": 942.0,
+    "bm25_search": 2.6,
+    "rerank": 968.4,
+    "gate": 0.0,
+    "generate": 597.9
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Yes, a Data Principal has the right to withdraw their consent at any time where consent is the basis of processing personal data [1]. The ease of withdrawing consent must be comparable to the ease with which it was given [1].",
+   "standalone": "Can a Data Principal withdraw consent under the DPDP Act of 2023, and how easily can it be done?",
+   "cited": [
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ]
+   ],
+   "retrieved": [
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     6
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     10
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     7
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     6
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.6984126983894179,
+    "context_recall": 1.0,
+    "answer_correctness": 0.7330251611810206,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8614387904575302
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "dpdp_security_penalty",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 19166.1,
+   "stage_ms": {
+    "rewrite": 7883.7,
+    "dense_search": 1018.8,
+    "bm25_search": 2.7,
+    "rerank": 978.9,
+    "gate": 0.0,
+    "generate": 9279.5
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "The maximum penalty for failing to take reasonable security safeguards to prevent a personal data breach under the DPDP Act 2023 may extend to two hundred and fifty crore rupees [1].",
+   "standalone": "What is the maximum penalty for failing to take reasonable security safeguards to prevent a personal data breach under the DPDP Act 2023?",
+   "cited": [
+    [
+     "DPDP_Act_2023.pdf",
+     21
+    ]
+   ],
+   "retrieved": [
+    [
+     "DPDP_Act_2023.pdf",
+     21
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     7
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     17
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     14
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     14
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     21
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     1
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.9466724626016246,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9999999999999997
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "dpdp_appeal",
+   "category": "factual",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3376.9,
+   "stage_ms": {
+    "rewrite": 697.0,
+    "dense_search": 952.6,
+    "bm25_search": 3.0,
+    "rerank": 978.8,
+    "gate": 0.0,
+    "generate": 742.7
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "An appeal against an order or direction made by the Board under the DPDP Act 2023 must be filed within a period of sixty days from the date of receipt of the order or direction [1].",
+   "standalone": "Within what period must an appeal against an order of the Data Protection Board be filed under the DPDP Act 2023?",
+   "cited": [
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ]
+   ],
+   "retrieved": [
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     29
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     16
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     28
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.582534184953259,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8938700231361918
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_penalty",
+   "category": "multi-page",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 4252.1,
+   "stage_ms": {
+    "rewrite": 764.2,
+    "dense_search": 1008.1,
+    "bm25_search": 2.4,
+    "rerank": 1326.2,
+    "gate": 0.0,
+    "generate": 1147.8
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Under the RTI Act 2005, the Information Commission can impose a penalty of two hundred and fifty rupees for each day until the application is received or the information is furnished, provided that the total amount of the penalty does not exceed twenty-five thousand rupees [1]. Before any penalty is imposed, the Public Information Officer must be given a reasonable opportunity of being heard, and the burden of proving that they acted reasonably and diligently lies on them [1].",
+   "standalone": "What penalty can the Information Commission impose on a PIO for delaying information without reasonable cause under the RTI Act 2005?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     17
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     14
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     15
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.9751478180651735,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9211531745451343
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.5-flash-lite (fallback; same model as generator)"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_second_appeal",
+   "category": "multi-page",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 5667.8,
+   "stage_ms": {
+    "rewrite": 865.6,
+    "dense_search": 1251.1,
+    "bm25_search": 2.8,
+    "rerank": 974.9,
+    "gate": 0.0,
+    "generate": 2570.6
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "A second appeal under the RTI Act must be filed within ninety days from the date on which the decision should have been made or was actually received [1]. It must be filed with the Central Information Commission or the State Information Commission [1].",
+   "standalone": "What is the time limit for filing a second appeal under the RTI Act and where must it be filed?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.814376440337734,
+    "faithfulness": 0.5,
+    "answer_relevancy": 0.9773061491371434
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "dpdp_children",
+   "category": "multi-page",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 16881.2,
+   "stage_ms": {
+    "rewrite": 8965.6,
+    "dense_search": 1186.6,
+    "bm25_search": 2.5,
+    "rerank": 1219.5,
+    "gate": 0.0,
+    "generate": 5504.8
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Before processing the personal data of a child, a Data Fiduciary must obtain the verifiable consent of the child's parent or lawful guardian [1]. \n\nUnder the DPDP Act 2023, a \"child\" is defined as an individual who has not completed the age of eighteen years [7].",
+   "standalone": "What must a Data Fiduciary do before processing a child's personal data, and who counts as a child under the DPDP Act 2023?",
+   "cited": [
+    [
+     "DPDP_Act_2023.pdf",
+     8
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     2
+    ]
+   ],
+   "retrieved": [
+    [
+     "DPDP_Act_2023.pdf",
+     8
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     8
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     7
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     7
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     4
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     2
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     6
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.0,
+    "context_recall": 1.0,
+    "answer_correctness": 0.8378975483710591,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9543914230380498
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "rti_life_liberty",
+   "category": "multi-page",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3486.5,
+   "stage_ms": {
+    "rewrite": 693.0,
+    "dense_search": 938.1,
+    "bm25_search": 1.5,
+    "rerank": 1281.5,
+    "gate": 0.0,
+    "generate": 569.1
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Under the RTI Act, if the information sought concerns the life or liberty of a person, it must be provided within forty-eight hours of the receipt of the request [1]. In comparison, the normal deadline for providing information is within thirty days of the receipt of the request [1].",
+   "standalone": "How quickly must information be provided under the RTI Act if it concerns the life or liberty of a person, compared with the normal deadline?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     7
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     7
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     18
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.9684040691853983,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.934499843385189
+   },
+   "judge": {
+    "context_precision": "gemini-3.1-flash-lite",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "answer_relevancy": "gemini-3.5-flash-lite (fallback; same model as generator)"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cmp_appeal_periods",
+   "category": "comparison",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 9973.3,
+   "stage_ms": {
+    "rewrite": 926.0,
+    "dense_search": 2975.4,
+    "bm25_search": 1.5,
+    "rerank": 2350.6,
+    "gate": 0.0,
+    "generate": 3715.3
+   },
+   "n_ctx": 16,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Based on the provided documents, the time limits for filing appeals are as follows:\n\n**Under the Digital Personal Data Protection (DPDP) Act, 2023:**\n* An appeal to the Appellate Tribunal must be filed within **sixty days** from the date of receipt of the order or direction appealed against [1]. However, the Tribunal may entertain an appeal after this period if there is sufficient cause [3].\n\n**Under the Right to Information (RTI) Act, 2005:**\n* **First Appeal:** Must be preferred within **thirty days** from the expiry of the response period or from the receipt of the decision [9]. For a concerned third party appealing against an order to disclose third information, the appeal must be made within **thirty days** from the date of the order [12]. (The officer may admit an appeal after thirty days if there is sufficient cause) [9].\n* **Second Appeal:** Shall lie within **ninety days** from the date on which the decision should have been made or was actually received [10]. (The Central or State Information Commission may admit the appeal after ninety days if there is sufficient cause) [10].",
+   "standalone": "What are the time limits for filing appeals under the DPDP Act 2023 and the RTI Act 2005?",
+   "cited": [
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ]
+   ],
+   "retrieved": [
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     20
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     15
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     16
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     19
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     16
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     1
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     1
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ]
+   ],
+   "hit1": false,
+   "hit3": false,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.0,
+    "context_recall": 1.0,
+    "answer_correctness": 0.6724693368498786,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9568190416663395
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.5-flash-lite (fallback; same model as generator)"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cmp_penalties",
+   "category": "comparison",
+   "refused": true,
+   "exact_refusal": true,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.1-flash-lite",
+   "fallbacks": [
+    [
+     "rewrite",
+     "gemini-3.5-flash-lite",
+     "gemini-3.1-flash-lite"
+    ]
+   ],
+   "total_ms": 18507.5,
+   "stage_ms": {
+    "rewrite": 7937.6,
+    "dense_search": 1473.1,
+    "bm25_search": 1.4,
+    "rerank": 2040.8,
+    "gate": 0.0,
+    "generate": 7052.4
+   },
+   "n_ctx": 8,
+   "unsupported": [
+    "DPDP_Act_2023.pdf"
+   ],
+   "ungrounded": false,
+   "answer": "I couldn't find that in the uploaded documents.",
+   "standalone": "How do the maximum penalties prescribed under the RTI Act 2005 compare to those under the DPDP Act 2023?",
+   "cited": [],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     16
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     3
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     8
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ]
+   ],
+   "hit1": false,
+   "hit3": false,
+   "hit_all": false,
+   "rank": 1,
+   "page_recall": 0.6666666666666666,
+   "ragas": {
+    "context_precision": 0.0,
+    "context_recall": 0.5,
+    "answer_correctness": 0.1265592086662386
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "answer_correctness": "gemini-3.5-flash-lite (fallback; same model as generator)"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "cmp_rti_8j",
+   "category": "comparison",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 5555.9,
+   "stage_ms": {
+    "rewrite": 855.5,
+    "dense_search": 1416.6,
+    "bm25_search": 1.5,
+    "rerank": 2284.7,
+    "gate": 0.0,
+    "generate": 995.1
+   },
+   "n_ctx": 16,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Based on the provided documents, the Digital Personal Data Protection Act, 2023 amends section 8(1) of the Right to Information Act, 2005 by substituting clause (j) entirely with the following: \n\n\"(j) information which relates to personal information;\" [11]",
+   "standalone": "How does the Digital Personal Data Protection Act 2023 change the personal-information exemption in section 8(1)(j) of the Right to Information Act 2005?",
+   "cited": [
+    [
+     "DPDP_Act_2023.pdf",
+     20
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     9
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     8
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     8
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     1
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     19
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     3
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     3
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     20
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     1
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     20
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     11
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     19
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     5
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     1
+    ]
+   ],
+   "hit1": false,
+   "hit3": false,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": false,
+   "cite_hit_pm1": false,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.5909090908795455,
+    "context_recall": 1.0,
+    "answer_correctness": 0.3829695793703435,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.9320825939319458
+   },
+   "judge": {
+    "context_precision": "groq/openai/gpt-oss-120b",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "answer_relevancy": "gemini-3.1-flash-lite"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "fu_rti_liberty",
+   "category": "follow-up",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3619.1,
+   "stage_ms": {
+    "rewrite": 890.5,
+    "dense_search": 1004.6,
+    "bm25_search": 2.8,
+    "rerank": 1062.7,
+    "gate": 0.0,
+    "generate": 653.5
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "If an RTI request concerns the life or liberty of a person, the information shall be provided within forty-eight hours of the receipt of the request [1].",
+   "standalone": "Within how many days must a PIO respond to an RTI request if it concerns someone's life or liberty?",
+   "cited": [
+    [
+     "RTI_Act_2005.pdf",
+     7
+    ]
+   ],
+   "retrieved": [
+    [
+     "RTI_Act_2005.pdf",
+     7
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     18
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     17
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     10
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     6
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ],
+    [
+     "RTI_Act_2005.pdf",
+     15
+    ]
+   ],
+   "hit1": true,
+   "hit3": true,
+   "hit_all": true,
+   "rank": 1,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 1.0,
+   "ragas": {
+    "context_precision": 0.9999999999,
+    "context_recall": 1.0,
+    "answer_correctness": 0.6022798575348752,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8853675693265405
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.5-flash-lite (fallback; same model as generator)"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "fu_cpa_after_district",
+   "category": "follow-up",
+   "refused": false,
+   "exact_refusal": false,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 7528.3,
+   "stage_ms": {
+    "rewrite": 747.4,
+    "dense_search": 997.2,
+    "bm25_search": 2.6,
+    "rerank": 994.9,
+    "gate": 0.0,
+    "generate": 4781.5
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "Any person aggrieved by an order made by the State Commission in exercise of its powers conferred by sub-clause (i) or (ii) of clause (a) of sub-section (1) of section 47 may prefer an appeal to the National Commission within a period of thirty days from the date of the order, in such form and manner as may be prescribed [6]. \n\nThe National Commission may entertain an appeal after the expiry of the thirty-day period if it is satisfied that there was sufficient cause for not filing it within that period [4, 6]. However, no appeal by a person who is required to pay any amount in terms of an order of the State Commission shall be entertained by the National Commission unless the appellant has deposited fifty per cent. of that amount in the prescribed manner [5]. \n\nAdditionally, an appeal shall lie to the National Commission from any order passed in appeal by any State Commission, save as otherwise expressly provided, if the National Commission is satisfied that the case involves a substantial question of law, in which case the memorandum of appeal must precisely state that question [5].",
+   "standalone": "What is the provision for appealing the order of the State Commission under the Consumer Protection Act 2019?",
+   "cited": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     30
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ]
+   ],
+   "retrieved": [
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     23
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     22
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     30
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     24
+    ],
+    [
+     "Consumer_Protection_Act_2019.pdf",
+     25
+    ]
+   ],
+   "hit1": false,
+   "hit3": false,
+   "hit_all": true,
+   "rank": 5,
+   "page_recall": 1.0,
+   "cite_hit": true,
+   "cite_hit_pm1": true,
+   "cite_precision": 0.6666666666666666,
+   "ragas": {
+    "context_precision": 0.26666666665333333,
+    "context_recall": 1.0,
+    "answer_correctness": 0.45656051799679276,
+    "faithfulness": 1.0,
+    "answer_relevancy": 0.8204215031616622
+   },
+   "judge": {
+    "context_precision": "gemini-3.5-flash-lite (fallback; same model as generator)",
+    "context_recall": "gemini-3.1-flash-lite",
+    "answer_correctness": "gemini-3.1-flash-lite",
+    "faithfulness": "gemini-3.1-flash-lite",
+    "answer_relevancy": "gemini-3.5-flash-lite (fallback; same model as generator)"
+   },
+   "judge_errors": {}
+  },
+  {
+   "id": "trap_chairperson",
+   "category": "trap",
+   "refused": true,
+   "exact_refusal": true,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 6575.5,
+   "stage_ms": {
+    "rewrite": 3526.5,
+    "dense_search": 998.2,
+    "bm25_search": 2.0,
+    "rerank": 984.8,
+    "gate": 0.0,
+    "generate": 1062.0
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "I couldn't find that in the uploaded documents.",
+   "standalone": "Who is the Chairperson of the Data Protection Board according to the DPDP Act 2023?",
+   "cited": [],
+   "retrieved": [
+    [
+     "DPDP_Act_2023.pdf",
+     12
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     2
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     12
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     13
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     12
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     13
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     14
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     13
+    ]
+   ]
+  },
+  {
+   "id": "trap_gdpr",
+   "category": "trap",
+   "refused": true,
+   "exact_refusal": true,
+   "gated": false,
+   "gen_model": "gemini-3.5-flash-lite",
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 3544.6,
+   "stage_ms": {
+    "rewrite": 559.0,
+    "dense_search": 937.3,
+    "bm25_search": 1.2,
+    "rerank": 1416.4,
+    "gate": 0.0,
+    "generate": 628.9
+   },
+   "n_ctx": 8,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "I couldn't find that in the uploaded documents.",
+   "standalone": "What does GDPR say about the right to be forgotten?",
+   "cited": [],
+   "retrieved": [
+    [
+     "DPDP_Act_2023.pdf",
+     10
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     7
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     10
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     10
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     8
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     8
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     9
+    ],
+    [
+     "DPDP_Act_2023.pdf",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "trap_fifa",
+   "category": "trap",
+   "refused": true,
+   "exact_refusal": true,
+   "gated": true,
+   "gen_model": null,
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 2540.9,
+   "stage_ms": {
+    "rewrite": 526.0,
+    "dense_search": 983.3,
+    "bm25_search": 1.2,
+    "rerank": 1029.4,
+    "gate": 0.0
+   },
+   "n_ctx": 0,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "I couldn't find that in the uploaded documents.",
+   "standalone": "Who won the 2022 FIFA World Cup?",
+   "cited": [],
+   "retrieved": []
+  },
+  {
+   "id": "trap_karnataka_fee",
+   "category": "trap",
+   "refused": true,
+   "exact_refusal": true,
+   "gated": true,
+   "gen_model": null,
+   "rewrite_model": "gemini-3.5-flash-lite",
+   "fallbacks": [],
+   "total_ms": 4812.9,
+   "stage_ms": {
+    "rewrite": 1869.3,
+    "dense_search": 1679.2,
+    "bm25_search": 1.9,
+    "rerank": 1261.6,
+    "gate": 0.0
+   },
+   "n_ctx": 0,
+   "unsupported": [],
+   "ungrounded": false,
+   "answer": "I couldn't find that in the uploaded documents.",
+   "standalone": "What is the RTI application fee in Karnataka according to the RTI Act 2005?",
+   "cited": [],
+   "retrieved": []
+  }
+ ]
+}

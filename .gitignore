@@ -113,7 +113,7 @@ yarn-error.log*
 package-lock.json
 yarn.lock
 
-# App specific
+# App specific. data/ also holds eval-harness scratch (indexes, uploads, session ids).
 Uploaded_pdfs/
 chroma_db/
 .chroma/
