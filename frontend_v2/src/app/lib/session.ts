@@ -1,22 +1,14 @@
-import { createSession, getSession } from './api';
+import { beaconCleanup } from './api';
 
-const STORAGE_KEY = 'productionrag.session';
-
-export async function loadSession(): Promise<string> {
-  const existing = localStorage.getItem(STORAGE_KEY);
-  if (existing) {
-    try {
-      await getSession(existing);
-      return existing;
-    } catch {
-      localStorage.removeItem(STORAGE_KEY);
-    }
-  }
-  const created = await createSession();
-  localStorage.setItem(STORAGE_KEY, created);
-  return created;
-}
-
-export function rememberSession(sessionId: string) {
-  localStorage.setItem(STORAGE_KEY, sessionId);
+/**
+ * Cleans up every open chat's session when the page is refreshed or closed.
+ * Chats live only in memory, so nothing survives the reload to reuse these sessions.
+ * Returns an unsubscribe function.
+ */
+export function cleanupSessionsOnUnload(getSessionIds: () => string[]): () => void {
+  const handler = () => {
+    for (const sessionId of getSessionIds()) beaconCleanup(sessionId);
+  };
+  window.addEventListener('beforeunload', handler);
+  return () => window.removeEventListener('beforeunload', handler);
 }

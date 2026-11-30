@@ -91,6 +91,11 @@ export async function deleteSession(sessionId: string): Promise<void> {
   if (!response.ok && response.status !== 400) throw await readError(response);
 }
 
+/** Fire-and-forget cleanup that survives page unload. Uses the existing POST /cleanup route. */
+export function beaconCleanup(sessionId: string): boolean {
+  return navigator.sendBeacon(`${API_BASE_URL}/cleanup?session_id=${encodeURIComponent(sessionId)}`);
+}
+
 export interface ChatPayload {
   answer: string;
   sources: Source[];
